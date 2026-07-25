@@ -1,0 +1,29 @@
+{
+  "ranking": {
+    "ndcg@1": 0.4378571428571428,
+    "ndcg@5": 0.5433025266606809,
+    "ndcg@10": 0.6167400078344993,
+    "map": 0.8275832999998499,
+    "mrr": 0.9166666666666667,
+    "n_queries": 200
+  },
+  "ndcg10_bootstrap_ci": {
+    "mean": 0.6167400078344993,
+    "lo": 0.5877020699695561,
+    "hi": 0.6472997207877735,
+    "n_resamples": 1000,
+    "confidence": 0.95
+  },
+  "n_queries": 200,
+  "artifact_type": "rgcn_synthetic_rule_label_diagnostic",
+  "best_epoch": 40,
+  "dev_mse": 0.03862251713871956,
+  "training_pairs": 40000,
+  "device": "cuda",
+  "seed": 1729,
+  "limitations": [
+    "Training and evaluation labels are deterministic synthetic score_pair outputs, not recruiter labels.",
+    "The model has not been evaluated on real CV parsing outputs or diverse Amharic CVs.",
+    "This does not establish production ranking quality, fairness, or automated-decision suitability."
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "generator": "scripts/artifacts/generate_measured_figures.py",
+  "sources": [
+    "reports/ner_eval.json",
+    "reports/parse_coverage_real.json",
+    "mlflow_host/artifacts/1/d5a9e5aad4fc4375aeed8361871329c2/artifacts/adapter/checkpoint-1000/trainer_state.json",
+    "reports/validation/qlora_runtime_smoke.json",
+    "reports/parse_coverage_real_compare.json",
+    "reports/benchmark_synthetic_ranking.json",
+    "reports/rgcn_synthetic_eval.json",
+    "reports/public_resume_category_benchmark.json",
+    "reports/mehyaar_skill_span_benchmark.json",
+    "reports/careercorpus_annotation_audit.json",
+    "reports/semantic_consistency_synthetic.json"
+  ],
+  "figures": [
+    "reports/figures/hybrid_framework_process.png",
+    "reports/figures/ner_source_f1.png",
+    "reports/figures/ner_anec_entity_f1.png",
+    "reports/figures/ner_training_curve.png",
+    "reports/figures/qlora_loss_curve.png",
+    "reports/figures/real_cv_parser_coverage.png",
+    "reports/figures/real_cv_hybrid_coverage.png",
+    "reports/figures/synthetic_ranking_comparison.png",
+    "reports/figures/synthetic_language_fairness_diagnostic.png",
+    "reports/figures/public_resume_category_confusion_matrix.png",
+    "reports/figures/public_resume_category_per_class_f1.png",
+    "reports/figures/public_manual_skill_span_benchmark.png",
+    "reports/figures/public_dual_expert_category_fit_agreement.png",
+    "reports/figures/synthetic_semantic_consistency_comparison.png",
+    "reports/figures/synthetic_signal_correlation.png"
+  ],
+  "caveats": [
+    "Synthetic NER dev shares templates with the training generator and is inflated.",
+    "QLoRA training completed and the saved adapter passed a controlled schema and evidence-consistency runtime check followed by manual output verification by the first author; the synthetic loss is not an independent panel-quality metric.",
+    "The real-CV parser audit supports manual review gating, not production-ready automated hiring.",
+    "Hybrid parser coverage measures emitted entities, not extraction precision or suitability for automated decisions.",
+    "Synthetic ranking labels are not recruiter judgments and cannot establish real hiring quality or fairness.",
+    "The Mehyaar external span benchmark is English IT-skill extraction only; the manual annotation protocol and licence are documented by the dataset repository and were not independently re-annotated here.",
+    "CareerCorpus scores assess resume-to-assigned-category fit, not candidate-job relevance; macro-by-domain agreement is the primary statistic.",
+    "The semantic diagnostic compares project signals against synthetic relevance grades; it is not the proposal's real-CV layout/readability study.",
+    "Public resume category labels do not represent recruiter relevance, shortlist, interview, hire, or job-performance outcomes."
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "checkpoint": "models\\ner\\bilstm_crf_amen_best.pt",
+  "best_epoch": 17,
+  "best_combined_dev_f1": 0.9883814623242273,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 17.1085,
+      "synthetic": 0.9959,
+      "anec": 0.6445,
+      "combined": 0.9792
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.7712,
+      "synthetic": 0.9967,
+      "anec": 0.7309,
+      "combined": 0.9836
+    },
+    {
+      "epoch": 3,
+      "train_loss": 1.3059,
+      "synthetic": 0.9971,
+      "anec": 0.7367,
+      "combined": 0.9849
+    },
+    {
+      "epoch": 4,
+      "train_loss": 1.0351,
+      "synthetic": 0.9975,
+      "anec": 0.7626,
+      "combined": 0.9855
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.8781,
+      "synthetic": 0.9982,
+      "anec": 0.7857,
+      "combined": 0.9882
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.7466,
+      "synthetic": 0.998,
+      "anec": 0.7722,
+      "combined": 0.9864
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.6683,
+      "synthetic": 0.9981,
+      "anec": 0.7861,
+      "combined": 0.988
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.5796,
+      "synthetic": 0.9984,
+      "anec": 0.787,
+      "combined": 0.9879
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.5302,
+      "synthetic": 0.9981,
+      "anec": 0.797,
+      "combined": 0.9883
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.4635,
+      "synthetic": 0.9985,
+      "anec": 0.7803,
+      "combined": 0.9882
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.4329,
+      "synthetic": 0.9983,
+      "anec": 0.7867,
+      "combined": 0.9879
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.3938,
+      "synthetic": 0.9984,
+      "anec": 0.7853,
+      "combined": 0.9878
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.3419,
+      "synthetic": 0.9981,
+      "anec": 0.7881,
+      "combined": 0.9879
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.3154,
+      "synthetic": 0.9985,
+      "anec": 0.795,
+      "combined": 0.9883
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.267,
+      "synthetic": 0.9981,
+      "anec": 0.7723,
+      "combined": 0.987
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.2534,
+      "synthetic": 0.9981,
+      "anec": 0.773,
+      "combined": 0.9868
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.2222,
+      "synthetic": 0.9986,
+      "anec": 0.7875,
+      "combined": 0.9884
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.2052,
+      "synthetic": 0.9986,
+      "anec": 0.7836,
+      "combined": 0.9879
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.178,
+      "synthetic": 0.9984,
+      "anec": 0.7731,
+      "combined": 0.9878
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.1569,
+      "synthetic": 0.9986,
+      "anec": 0.7782,
+      "combined": 0.9878
+    },
+    {
+      "epoch": 21,
+      "train_loss": 0.1433,
+      "synthetic": 0.9986,
+      "anec": 0.7776,
+      "combined": 0.9876
+    },
+    {
+      "epoch": 22,
+      "train_loss": 0.1368,
+      "synthetic": 0.9984,
+      "anec": 0.7816,
+      "combined": 0.9877
+    },
+    {
+      "epoch": 23,
+      "train_loss": 0.1226,
+      "synthetic": 0.9984,
+      "anec": 0.7839,
+      "combined": 0.9879
+    },
+    {
+      "epoch": 24,
+      "train_loss": 0.111,
+      "synthetic": 0.9984,
+      "anec": 0.7837,
+      "combined": 0.9879
+    },
+    {
+      "epoch": 25,
+      "train_loss": 0.1419,
+      "synthetic": 0.9982,
+      "anec": 0.7811,
+      "combined": 0.9876
+    },
+    {
+      "epoch": 26,
+      "train_loss": 0.2099,
+      "synthetic": 0.9987,
+      "anec": 0.7795,
+      "combined": 0.9879
+    },
+    {
+      "epoch": 27,
+      "train_loss": 0.2681,
+      "synthetic": 0.9987,
+      "anec": 0.7709,
+      "combined": 0.9876
+    },
+    {
+      "epoch": 28,
+      "train_loss": 0.4214,
+      "synthetic": 0.9987,
+      "anec": 0.7843,
+      "combined": 0.9882
+    },
+    {
+      "epoch": 29,
+      "train_loss": 0.6466,
+      "synthetic": 0.9986,
+      "anec": 0.7753,
+      "combined": 0.9876
+    },
+    {
+      "epoch": 30,
+      "train_loss": 0.8307,
+      "synthetic": 0.9985,
+      "anec": 0.7723,
+      "combined": 0.9875
+    },
+    {
+      "epoch": 31,
+      "train_loss": 0.9422,
+      "synthetic": 0.9987,
+      "anec": 0.7706,
+      "combined": 0.9876
+    },
+    {
+      "epoch": 32,
+      "train_loss": 1.0279,
+      "synthetic": 0.9987,
+      "anec": 0.7735,
+      "combined": 0.9878
+    },
+    {
+      "epoch": 33,
+      "train_loss": 1.1375,
+      "synthetic": 0.9986,
+      "anec": 0.7584,
+      "combined": 0.987
+    },
+    {
+      "epoch": 34,
+      "train_loss": 1.22,
+      "synthetic": 0.9987,
+      "anec": 0.7679,
+      "combined": 0.9877
+    },
+    {
+      "epoch": 35,
+      "train_loss": 1.3397,
+      "synthetic": 0.9989,
+      "anec": 0.7657,
+      "combined": 0.9878
+    }
+  ],
+  "reports": {
+    "synthetic_dev": {
+      "f1": 0.9985797782269077,
+      "n": 1000,
+      "classification_report": "              precision    recall  f1-score   support\n\n        CERT      1.000     1.000     1.000      1917\n         EDU      1.000     1.000     1.000      1000\n   JOB_TITLE      0.998     0.999     0.999      4658\n         ORG      0.998     1.000     0.999      4777\n         PER      1.000     1.000     1.000      1000\n       SKILL      0.999     0.995     0.997      4960\n\n   micro avg      0.999     0.998     0.999     18312\n   macro avg      0.999     0.999     0.999     18312\nweighted avg      0.999     0.998     0.999     18312\n"
+    },
+    "anec_dev": {
+      "f1": 0.7875201721355568,
+      "n": 654,
+      "classification_report": "              precision    recall  f1-score   support\n\n         LOC      0.819     0.775     0.796       502\n         ORG      0.774     0.681     0.725       257\n         PER      0.889     0.800     0.842       210\n\n   micro avg      0.822     0.755     0.788       969\n   macro avg      0.827     0.752     0.788       969\nweighted avg      0.822     0.755     0.787       969\n"
+    },
+    "anec_test_frozen": {
+      "f1": 0.776875298614429,
+      "n": 654,
+      "classification_report": "              precision    recall  f1-score   support\n\n   JOB_TITLE      0.000     0.000     0.000         0\n         LOC      0.811     0.749     0.778       509\n         ORG      0.710     0.745     0.727       286\n         PER      0.852     0.811     0.831       270\n\n   micro avg      0.791     0.763     0.777      1065\n   macro avg      0.593     0.576     0.584      1065\nweighted avg      0.794     0.763     0.778      1065\n"
+    }
+  }
+}

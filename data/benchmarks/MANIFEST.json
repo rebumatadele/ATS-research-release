@@ -1,0 +1,30 @@
+{
+  "seed": 1729,
+  "generated_by": "scripts/dataset/freeze_benchmarks.py",
+  "files": {
+    "ner_anec_test.jsonl": {
+      "sha256": "bf55678481bf768bd655a35a34e1d730b47d2c354c8cd62c5a1c58c00160ad61",
+      "bytes": 442481
+    },
+    "ner_synthetic_test.jsonl": {
+      "sha256": "243f57a808c7e1416dadf9c2d6eb8e88b122433e8f66517f017c256dd40fd06c",
+      "bytes": 2014542
+    },
+    "pairs_exp_200.jsonl": {
+      "sha256": "e7d4663f6de8fea9ed29c6ef9f149b672c945c184b62b4d63092cd3507396968",
+      "bytes": 18400
+    },
+    "pairs_fair_1k.jsonl": {
+      "sha256": "df6f03330f472ce82d58b2781159862f0d6d6ba4b3d2767a0edc3888d1d78c57",
+      "bytes": 93000
+    },
+    "pairs_latency_1k.jsonl": {
+      "sha256": "967bf0ea1ca632b69162a65b2653a8ac0b0011adf22da06a6c41e69c361f5bb9",
+      "bytes": 92000
+    },
+    "ranking_synth_200.jsonl": {
+      "sha256": "6bfbc81fb61d0204a3926d430d104e524a17514e78364fa2e3269bc8c522627c",
+      "bytes": 77000
+    }
+  }
+}

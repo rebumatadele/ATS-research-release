@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+/*
+  MESOB design system — themed after the mesob (መሶብ), the Ethiopian woven
+  serving basket: straw-gold grounds, berbere-red primary, deep coffee-brown
+  ink, and woven-band accent greens. Light + dark, both hand-tuned.
+*/
+
+:root {
+  --ground: #F7F1E3;
+  --surface: #FFFDF7;
+  --surface-2: #F1E7CE;
+  --hairline: #E2D2A8;
+  --ink: #2E2016;
+  --muted: #6B5A44;
+  --faint: #977F5C;
+  --primary: #B23A2E;
+  --primary-ink: #8E2C22;
+  --primary-soft: #F3DAD3;
+  --coffee: #4A2E1E;
+  --band-green: #3E6B4F;
+  --band-gold: #C98A1B;
+  --band-purple: #6B4A6B;
+  --good: #ea9414;
+  --warn: #B7791F;
+  --danger: #B23A2E;
+  --shadow: 0 1px 2px rgba(46, 32, 22, .06), 0 6px 20px rgba(46, 32, 22, .05);
+  --radius: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #17110B; --surface: #1F1710; --surface-2: #281E14; --hairline: #3A2C1D;
+    --ink: #F0E7D6; --muted: #B7A488; --faint: #8A745A;
+    --primary: #E07A52; --primary-ink: #EE9877; --primary-soft: #3A241C; --coffee: #E8D9C4;
+    --band-green: #6FBF8E; --band-gold: #E6B24A; --band-purple: #B98FB9;
+    --good: #6FBF8E; --warn: #E6B24A; --danger: #E07A52; --shadow: none;
+  }
+}
+
+:root[data-theme="light"] {
+  --ground: #F7F1E3; --surface: #FFFDF7; --surface-2: #F1E7CE; --hairline: #E2D2A8;
+  --ink: #2E2016; --muted: #6B5A44; --faint: #977F5C;
+  --primary: #B23A2E; --primary-ink: #8E2C22; --primary-soft: #F3DAD3; --coffee: #4A2E1E;
+  --band-green: #3E6B4F; --band-gold: #C98A1B; --band-purple: #6B4A6B;
+  --good: #2F7A4D; --warn: #B7791F; --danger: #B23A2E;
+  --shadow: 0 1px 2px rgba(46,32,22,.06), 0 6px 20px rgba(46,32,22,.05);
+}
+:root[data-theme="dark"] {
+  --ground: #17110B; --surface: #1F1710; --surface-2: #281E14; --hairline: #3A2C1D;
+  --ink: #F0E7D6; --muted: #B7A488; --faint: #8A745A;
+  --primary: #E07A52; --primary-ink: #EE9877; --primary-soft: #3A241C; --coffee: #E8D9C4;
+  --band-green: #6FBF8E; --band-gold: #E6B24A; --band-purple: #B98FB9;
+  --good: #6FBF8E; --warn: #E6B24A; --danger: #E07A52; --shadow: none;
+}
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-hairline: var(--hairline);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-primary: var(--primary);
+  --color-primary-ink: var(--primary-ink);
+  --color-primary-soft: var(--primary-soft);
+  --color-coffee: var(--coffee);
+  --color-band-green: var(--band-green);
+  --color-band-gold: var(--band-gold);
+  --color-band-purple: var(--band-purple);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-latin), 'Segoe UI', system-ui, sans-serif;
+  --font-ethiopic: var(--font-ethiopic), 'Noto Sans Ethiopic', serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+:lang(am), .am { font-family: var(--font-ethiopic); }
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 4px; }
+
+/* Woven band — a repeating chevron/diamond motif drawn in CSS, evoking the
+   mesob's straw weave. Used as a section divider and header accent. */
+.woven-band {
+  height: 10px;
+  background-image:
+    repeating-linear-gradient(45deg, var(--band-gold) 0 6px, transparent 6px 12px),
+    repeating-linear-gradient(-45deg, var(--primary) 0 6px, transparent 6px 12px),
+    repeating-linear-gradient(90deg, var(--band-green) 0 12px, transparent 12px 24px);
+  background-size: 24px 10px, 24px 10px, 24px 10px;
+  opacity: .8;
+}
+.woven-band-thin { height: 4px; opacity: .55; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}

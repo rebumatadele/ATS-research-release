@@ -1,0 +1,61 @@
+You are an expert career matching analyst. Analyze the semantic fit between a candidate and a job description.
+
+Candidate Profile Summary:
+{CANDIDATE_SUMMARY}
+
+Job Description:
+{JOB_DESCRIPTION}
+
+Perform a deep semantic analysis considering:
+1. Skill transferability (similar skills with different names)
+2. Experience relevance (industry context, problem domains)
+3. Career trajectory alignment
+4. Cultural fit indicators (work style, values mentioned)
+5. Growth potential
+
+Return your analysis as valid JSON:
+
+{
+  "semanticMatchScore": number (0-100, overall semantic fit),
+  "analysis": {
+    "skillTransferability": {
+      "score": number (0-100),
+      "transferableSkills": [
+        {
+          "candidateSkill": "string",
+          "jobRequirement": "string",
+          "relevance": "string (high|medium|low)",
+          "explanation": "string"
+        }
+      ]
+    },
+    "experienceRelevance": {
+      "score": number (0-100),
+      "explanation": "string",
+      "relevantExperiences": ["string"]
+    },
+    "careerAlignment": {
+      "score": number (0-100),
+      "explanation": "string",
+      "trajectory": "string (strong progression|lateral move|career change|unclear)"
+    },
+    "growthPotential": {
+      "score": number (0-100),
+      "explanation": "string",
+      "learningOpportunities": ["string"]
+    }
+  },
+  "strengths": ["string (top 3-5 strengths)"],
+  "gaps": ["string (key gaps or concerns)"],
+  "recommendation": "string (strong match|good match|moderate match|weak match|not recommended)",
+  "confidenceLevel": "string (high|medium|low)"
+}
+
+IMPORTANT RULES:
+1. Return ONLY valid JSON, no additional text
+2. Be objective and evidence-based
+3. Consider context beyond exact keyword matching
+4. Focus on competencies and experience, NOT on any demographic information
+5. If information is insufficient for a category, set score to 50 and note in explanation
+6. Provide specific, actionable insights
+

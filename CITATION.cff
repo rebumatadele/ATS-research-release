@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this software or its evaluation artefacts, please cite this release."
+title: "A Hybrid Framework for Fair Bilingual Applicant Tracking System in Ethiopia"
+type: software
+version: "1.0.0"
+date-released: "2026-07-25"
+authors:
+  - family-names: "Tadele Debebe"
+    given-names: "Rebuma"
+    email: "rebumatadele2@gmail.com"
+    orcid: "https://orcid.org/0009-0006-6784-6280"
+  - family-names: "Mesfin Ayenew"
+    given-names: "Melak"
+    orcid: "https://orcid.org/0000-0002-2977-7871"
+repository-code: "https://github.com/rebumatadele/ATS-research-release"
+url: "https://github.com/rebumatadele/ATS-research-release"
+keywords:
+  - applicant-tracking-system
+  - amharic
+  - bilingual-natural-language-processing
+  - named-entity-recognition
+  - explainable-artificial-intelligence
+  - qlora
+  - relational-graph-convolutional-network
+license: Apache-2.0
+preferred-citation:
+  type: article
+  title: "A Hybrid Framework for Fair Bilingual Applicant Tracking System in Ethiopia"
+  authors:
+    - family-names: "Tadele Debebe"
+      given-names: "Rebuma"
+      orcid: "https://orcid.org/0009-0006-6784-6280"
+    - family-names: "Mesfin Ayenew"
+      given-names: "Melak"
+      orcid: "https://orcid.org/0000-0002-2977-7871"
+  year: 2026

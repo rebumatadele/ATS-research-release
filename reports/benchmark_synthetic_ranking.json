@@ -1,0 +1,155 @@
+{
+  "results": {
+    "tfidf_text": {
+      "ranking": {
+        "ndcg@1": 0.5319047619047619,
+        "ndcg@5": 0.5894546728383702,
+        "ndcg@10": 0.6674705743826269,
+        "map": 0.8328331954145024,
+        "mrr": 0.93125,
+        "n_queries": 200
+      },
+      "confidence_intervals": {
+        "ndcg@10": {
+          "mean": 0.6674705743826269,
+          "lo": 0.6462568152364102,
+          "hi": 0.6895329918678247,
+          "n_resamples": 1000,
+          "confidence": 0.95
+        },
+        "ap": {
+          "mean": 0.8328331954145024,
+          "lo": 0.8104502001664001,
+          "hi": 0.8561739699753846,
+          "n_resamples": 1000,
+          "confidence": 0.95
+        },
+        "rr": {
+          "mean": 0.93125,
+          "lo": 0.9033333333333335,
+          "hi": 0.9575,
+          "n_resamples": 1000,
+          "confidence": 0.95
+        }
+      },
+      "per_language_ndcg10": {
+        "ndcg": {
+          "en": 0.673480537683819,
+          "am": 0.6455272200038558
+        },
+        "gap": 0.02795331767996323,
+        "n": {
+          "en": 157,
+          "am": 43
+        }
+      },
+      "shortlist_fairness": {
+        "demographic_parity": {
+          "gap": 0.0,
+          "rates": {
+            "en": 0.28,
+            "am": 0.28
+          },
+          "n": {
+            "en": 3925,
+            "am": 1075
+          }
+        },
+        "equalized_odds": {
+          "gap": 0.07911860137658405,
+          "tpr": {
+            "en": 0.45757864632983797,
+            "am": 0.536697247706422
+          },
+          "fpr": {
+            "en": 0.21522948539638387,
+            "am": 0.2147024504084014
+          }
+        }
+      }
+    },
+    "skill_coverage": {
+      "ranking": {
+        "ndcg@1": 0.7966666666666664,
+        "ndcg@5": 0.8549377897974706,
+        "ndcg@10": 0.8894889193100473,
+        "map": 0.9537753608544489,
+        "mrr": 1.0,
+        "n_queries": 200
+      },
+      "confidence_intervals": {
+        "ndcg@10": {
+          "mean": 0.8894889193100473,
+          "lo": 0.877425854100226,
+          "hi": 0.9009254144877178,
+          "n_resamples": 1000,
+          "confidence": 0.95
+        },
+        "ap": {
+          "mean": 0.9537753608544489,
+          "lo": 0.9448213228649293,
+          "hi": 0.9622100940818953,
+          "n_resamples": 1000,
+          "confidence": 0.95
+        },
+        "rr": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_resamples": 1000,
+          "confidence": 0.95
+        }
+      },
+      "per_language_ndcg10": {
+        "ndcg": {
+          "en": 0.8850449267057632,
+          "am": 0.9057146597489433
+        },
+        "gap": 0.020669733043180094,
+        "n": {
+          "en": 157,
+          "am": 43
+        }
+      },
+      "shortlist_fairness": {
+        "demographic_parity": {
+          "gap": 0.0,
+          "rates": {
+            "en": 0.28,
+            "am": 0.28
+          },
+          "n": {
+            "en": 3925,
+            "am": 1075
+          }
+        },
+        "equalized_odds": {
+          "gap": 0.11644991735248078,
+          "tpr": {
+            "en": 0.6358436606291706,
+            "am": 0.7522935779816514
+          },
+          "fpr": {
+            "en": 0.1502086230876217,
+            "am": 0.15985997666277713
+          }
+        }
+      }
+    }
+  },
+  "comparison": {
+    "paired_bootstrap_p_skill_coverage_gt_tfidf_ndcg10": 0.0
+  },
+  "artifact_type": "synthetic_rule_label_ranking_diagnostic",
+  "queries": "data\\benchmarks\\ranking_synth_200.jsonl",
+  "label_protocol": "score_pair bins: <40=0, 40-59=1, 60-79=2, >=80=3; relevant means >=60",
+  "methods": {
+    "tfidf_text": "identity-stripped candidate/job text cosine similarity",
+    "skill_coverage": "identity-stripped exact ESCO skill coverage weighted by job importance"
+  },
+  "limitations": [
+    "Labels are deterministic synthetic rule scores, not independent recruiter judgments.",
+    "Skill coverage shares the synthetic task vocabulary and is expected to benefit from that alignment.",
+    "Neither result is a real-CV, production-ranker, causal fairness, or human-evaluation claim."
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "artifact_type": "qlora_runtime_smoke",
+  "created_at_utc": "2026-07-25T10:46:32.463192+00:00",
+  "base_model": "microsoft/Phi-3-mini-4k-instruct",
+  "adapter_reference": "GitHub release asset documented in MODEL_ARTIFACT.json",
+  "adapter_embedding_rows": 32075,
+  "input_policy": "de-identified candidate ID, language, skill labels, and minimised job only",
+  "decision_use": "none; explanation-only runtime compatibility check",
+  "validation_claim": "saved-adapter loading and bounded explanation generation",
+  "status": "passed",
+  "response_fields": [
+    "explanation",
+    "missing_skills",
+    "score"
+  ],
+  "functional_checks": {
+    "non_empty_explanation": true,
+    "schema_valid": true,
+    "score_numeric_and_bounded": true,
+    "matched_skills_identified": true,
+    "missing_skill_identified": true
+  },
+  "duration_seconds": 32.66,
+  "author_verification": {
+    "status": "confirmed",
+    "role": "first author",
+    "scope": "manual verification of generated saved-adapter output against the structured test input",
+    "independent_blinded_review": false
+  }
+}

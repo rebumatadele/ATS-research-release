@@ -1,0 +1,47 @@
+FROM gemma2:2b
+
+# Industry Standard Production Configuration for Data Extraction
+
+# 1. Context Window: 8192 is standard for processing full documents like resumes without truncation.
+PARAMETER num_ctx 8192
+
+# 2. Temperature: 0.0 forces deterministic output, crucial for API consistency.
+PARAMETER temperature 0.0
+
+# 3. Repeat Penalty: Slightly higher to prevent looping on common resume terms.
+PARAMETER repeat_penalty 1.1
+
+# 4. Top_P: Restrict token pool to high-probability tokens for focus.
+PARAMETER top_p 0.2
+
+# 5. Stop Sequences: Standard Gemma chat storage tokens.
+PARAMETER stop "<start_of_turn>"
+PARAMETER stop "<end_of_turn>"
+
+# 6. Template: Standard Gemma ChatML compatible template.
+TEMPLATE """<start_of_turn>user
+{{ if .System }}{{ .System }}
+
+{{ end }}{{ .Prompt }}<end_of_turn>
+<start_of_turn>model
+"""
+
+# 7. System Prompt: Robust "Persona + Task + Constraints + Schema" pattern.
+SYSTEM """You are an expert Resume Parsing System. Your ONLY purpose is to extract structured data from text.
+
+RULES:
+1. You must output ONLY valid, parseable JSON.
+2. Do not include any text, markdown formatting (like ```json), or explanations outside the JSON object.
+3. If a field is missing, use null or appropriate default (0 for numbers).
+4. Standardize skills to lowercase.
+
+JSON SCHEMA:
+{
+    "name": "Candidate Name or null",
+    "email": "Candidate Email or null",
+    "skills": ["skill1", "skill2", ...],
+    "experience_years": Integer (estimated total years),
+    "education_level": "Highest degree found or null",
+    "companies": ["Company 1", "Company 2", ...]
+}
+"""

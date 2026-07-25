@@ -1,0 +1,658 @@
+{
+  "artifact_type": "real_cv_shadow_extraction_coverage",
+  "source": "Kaggle Resume corpus (English real-CV text)",
+  "n_resumes": 150,
+  "sample_seed": 1729,
+  "max_chars_per_resume": 4000,
+  "methods": {
+    "bilstm_crf": {
+      "n_resumes": 150,
+      "coverage": {
+        "docs_with_any_entity_pct": 78.0,
+        "docs_with_skill_pct": 13.3,
+        "mean_entities_per_doc": 3.0,
+        "median_entities_per_doc": 2,
+        "docs_with_zero_entities_pct": 22.0
+      },
+      "entities_by_type": {
+        "PER": 187,
+        "LOC": 77,
+        "ORG": 74,
+        "JOB_TITLE": 65,
+        "SKILL": 47,
+        "CERT": 6,
+        "EDU": 1
+      }
+    },
+    "lexicon_v1": {
+      "n_resumes": 150,
+      "coverage": {
+        "docs_with_any_entity_pct": 77.3,
+        "docs_with_skill_pct": 77.3,
+        "mean_entities_per_doc": 2.9,
+        "median_entities_per_doc": 2,
+        "docs_with_zero_entities_pct": 22.7
+      },
+      "entities_by_type": {
+        "SKILL": 428
+      }
+    },
+    "hybrid_local": {
+      "n_resumes": 150,
+      "coverage": {
+        "docs_with_any_entity_pct": 92.7,
+        "docs_with_skill_pct": 78.7,
+        "mean_entities_per_doc": 5.9,
+        "median_entities_per_doc": 4,
+        "docs_with_zero_entities_pct": 7.3
+      },
+      "entities_by_type": {
+        "SKILL": 473,
+        "PER": 187,
+        "LOC": 77,
+        "ORG": 74,
+        "JOB_TITLE": 65,
+        "CERT": 6,
+        "EDU": 1
+      }
+    },
+    "gliner_multi_v2_1": {
+      "n_resumes": 150,
+      "coverage": {
+        "docs_with_any_entity_pct": 100.0,
+        "docs_with_skill_pct": 90.7,
+        "mean_entities_per_doc": 28.3,
+        "median_entities_per_doc": 27,
+        "docs_with_zero_entities_pct": 0.0
+      },
+      "entities_by_type": {
+        "ORG": 1523,
+        "SKILL": 1388,
+        "JOB_TITLE": 1120,
+        "EDU": 106,
+        "CERT": 59,
+        "EXP_YEARS": 48
+      }
+    },
+    "hybrid_with_gliner": {
+      "n_resumes": 150,
+      "coverage": {
+        "docs_with_any_entity_pct": 100.0,
+        "docs_with_skill_pct": 96.7,
+        "mean_entities_per_doc": 33.5,
+        "median_entities_per_doc": 30,
+        "docs_with_zero_entities_pct": 0.0
+      },
+      "entities_by_type": {
+        "SKILL": 1786,
+        "ORG": 1596,
+        "JOB_TITLE": 1157,
+        "PER": 187,
+        "EDU": 107,
+        "LOC": 77,
+        "CERT": 65,
+        "EXP_YEARS": 48
+      }
+    }
+  },
+  "gliner": {
+    "model": "urchade/gliner_multi-v2.1",
+    "threshold": 0.35,
+    "device": "cuda",
+    "role": "shadow evaluation only"
+  },
+  "examples": [
+    {
+      "category": "SALES",
+      "text_head": "         SALES       Summary    OFFICE & CUSTOMER SERVICE EXPERIENCED Reliable Dynamic Responsible Strong Problem Solving Skills Organized Summary Of Qualifications Dedicated and self-motivated indivi",
+      "lexicon_skills": [
+        "CUSTOMER SERVICE",
+        "customer service",
+        "Excel",
+        "customer service",
+        "customer service",
+        "customer service"
+      ],
+      "hybrid_entities": [
+        {
+          "text": "CUSTOMER SERVICE",
+          "label": "SKILL",
+          "source": "lexicon-v1"
+        },
+        {
+          "text": "Strong Problem Solving Skills",
+          "label": "SKILL",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "customer service",
+          "label": "SKILL",
+          "source": "lexicon-v1"
+        },
+        {
+          "text": "Excellent communication, organization and time management skills",
+          "label": "SKILL",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "Strong multi-tasking abilities",
+          "label": "SKILL",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "Microsoft Office Suite",
+          "label": "SKILL",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "Personal Assistant",
+          "label": "JOB_TITLE",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "Personal Assistant",
+          "label": "JOB_TITLE",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "Personal Assistant",
+          "label": "JOB_TITLE",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "Excel",
+          "label": "SKILL",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "Excel",
+          "label": "SKILL",
+          "source": "lexicon-v1"
+        },
+        {
+          "text": "Current      Company Name",
+          "label": "ORG",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "customer service",
+          "label": "SKILL",
+          "source": "lexicon-v1"
+        },
+        {
+          "text": "customer service",
+          "label": "SKILL",
+          "source": "lexicon-v1"
+        },
+        {
+          "text": "Sales Consultant",
+          "label": "JOB_TITLE",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "Consultant",
+          "label": "JOB_TITLE",
+          "source": "bilstm-crf"
+        },
+        {
+          "text": "Company Name",
+          "label": "ORG",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "customer service",
+          "label": "SKILL",
+          "source": "lexicon-v1"
+        },
+        {
+          "text": "Team Member",
+          "label": "JOB_TITLE",
+          "source": "gliner-multi-v2.1"
+        }
+      ]
+    },
+    {
+      "category": "AVIATION",
+      "text_head": "         CUSTOMER SERVICE REPRESENTATIVE           Summary    To obtain a position that will enable me to use my organizational skills and\r\nability to work with people, in a stable environment that wi",
+      "lexicon_skills": [
+        "CUSTOMER SERVICE",
+        "Customer Service",
+        "customer service",
+        "communication skills"
+      ],
+      "hybrid_entities": [
+        {
+          "text": "CUSTOMER SERVICE",
+          "label": "SKILL",
+          "source": "lexicon-v1"
+        },
+        {
+          "text": "CUSTOMER SERVICE REPRESENTATIVE",
+          "label": "JOB_TITLE",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "organizational skills",
+          "label": "SKILL",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "Phoenix Aviation",
+          "label": "ORG",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "Customer Service",
+          "label": "SKILL",
+          "source": "lexicon-v1"
+        },
+        {
+          "text": "Customer Service Representative",
+          "label": "JOB_TITLE",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "AIG Aerospace",
+          "label": "ORG",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "customer service",
+          "label": "SKILL",
+          "source": "lexicon-v1"
+        },
+        {
+          "text": "Device Support Center Manager",
+          "label": "JOB_TITLE",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "Center Manager",
+          "label": "JOB_TITLE",
+          "source": "bilstm-crf"
+        },
+        {
+          "text": "Flextronics",
+          "label": "ORG",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "managerial skills",
+          "label": "SKILL",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "expertise",
+          "label": "SKILL",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "AT&T",
+          "label": "ORG",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "Flextronics",
+          "label": "ORG",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "aptitude",
+          "label": "SKILL",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "verbal communication skills",
+          "label": "SKILL",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "communication skills",
+          "label": "SKILL",
+          "source": "lexicon-v1"
+        }
+      ]
+    },
+    {
+      "category": "ARTS",
+      "text_head": "         LINE ATTENDANT       Summary     Results-oriented Supervisor with diverse background in management and customer service. Dedicated to providing excellent customer service and making operation",
+      "lexicon_skills": [
+        "customer service",
+        "customer service",
+        "communication skills",
+        "Microsoft Excel",
+        "communication skills",
+        "communication skills",
+        "customer service",
+        "customer service"
+      ],
+      "hybrid_entities": [
+        {
+          "text": "LINE ATTENDANT",
+          "label": "JOB_TITLE",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "customer service",
+          "label": "SKILL",
+          "source": "lexicon-v1"
+        },
+        {
+          "text": "customer service",
+          "label": "SKILL",
+          "source": "lexicon-v1"
+        },
+        {
+          "text": "Team player",
+          "label": "SKILL",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "Strong communication skills",
+          "label": "SKILL",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "communication skills",
+          "label": "SKILL",
+          "source": "lexicon-v1"
+        },
+        {
+          "text": "Cash handling accuracy",
+          "label": "SKILL",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "Microsoft Word",
+          "label": "SKILL",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "Leadership skills",
+          "label": "SKILL",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "CPR/First Aid Certification",
+          "label": "CERT",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "OSHA Certificate",
+          "label": "CERT",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "Microsoft Excel",
+          "label": "SKILL",
+          "source": "gliner-multi-v2.1+lexicon-v1"
+        },
+        {
+          "text": "Outstanding communication skills",
+          "label": "SKILL",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "communication skills",
+          "label": "SKILL",
+          "source": "lexicon-v1"
+        },
+        {
+          "text": "Outstanding communication skills",
+          "label": "SKILL",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "communication skills",
+          "label": "SKILL",
+          "source": "lexicon-v1"
+        },
+        {
+          "text": "Competitive Analysis",
+          "label": "CERT",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "Competitive Analysis",
+          "label": "CERT",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "Line Attendant",
+          "label": "JOB_TITLE",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "Company Name",
+          "label": "ORG",
+          "source": "gliner-multi-v2.1"
+        }
+      ]
+    },
+    {
+      "category": "CHEF",
+      "text_head": "         OPERATIONAL CHEF           Professional Summary       [job title]  with more than  [number]  years of experience planning, developing and implementing  [program or process]  .  Experienced ma",
+      "lexicon_skills": [
+        "project management",
+        "Excel"
+      ],
+      "hybrid_entities": [
+        {
+          "text": "OPERATIONAL CHEF",
+          "label": "JOB_TITLE",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "excellent client and project management skills",
+          "label": "SKILL",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "project management",
+          "label": "SKILL",
+          "source": "lexicon-v1"
+        },
+        {
+          "text": "Action-oriented",
+          "label": "SKILL",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "Talented",
+          "label": "SKILL",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "Job Title 1",
+          "label": "JOB_TITLE",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "Job Title 2",
+          "label": "JOB_TITLE",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "growing entrepreneurial organization",
+          "label": "ORG",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "Executive team",
+          "label": "ORG",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "Excel",
+          "label": "SKILL",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "Excel",
+          "label": "SKILL",
+          "source": "lexicon-v1"
+        },
+        {
+          "text": "Proficiency",
+          "label": "SKILL",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "Computer proficient",
+          "label": "SKILL",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "Operational Chef",
+          "label": "JOB_TITLE",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "Company Name",
+          "label": "ORG",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "Oracle data base systems",
+          "label": "SKILL",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "comptroller",
+          "label": "JOB_TITLE",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "Commanding Officer",
+          "label": "JOB_TITLE",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "Defense Reutilization Management Office",
+          "label": "ORG",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "Authorizing Official",
+          "label": "JOB_TITLE",
+          "source": "gliner-multi-v2.1"
+        }
+      ]
+    },
+    {
+      "category": "PUBLIC-RELATIONS",
+      "text_head": "          D  R     Daiana    Rocha       Summary     Public Relations Specialist knowledgeable on planning, creating and implementing campaign strategies and media relations placement. Forward-thinkin",
+      "lexicon_skills": [
+        "Adobe Photoshop"
+      ],
+      "hybrid_entities": [
+        {
+          "text": "Public Relations Specialist",
+          "label": "JOB_TITLE",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "Corporate and Public industries",
+          "label": "ORG",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "excellent judgment",
+          "label": "SKILL",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "Senior Communications expert",
+          "label": "JOB_TITLE",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "speech writing",
+          "label": "SKILL",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "Emmy-Award Winning Journalist",
+          "label": "JOB_TITLE",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "Social Media Manager",
+          "label": "JOB_TITLE",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "Public Spokesperson",
+          "label": "JOB_TITLE",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "Event Coordinator",
+          "label": "JOB_TITLE",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "DSLAR Cameras",
+          "label": "SKILL",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "Adobe Premier",
+          "label": "SKILL",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "Adobe Photoshop",
+          "label": "SKILL",
+          "source": "gliner-multi-v2.1+lexicon-v1"
+        },
+        {
+          "text": "After Effects",
+          "label": "SKILL",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "Public Relations Specialist",
+          "label": "JOB_TITLE",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "City  ,   State",
+          "label": "ORG",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "City",
+          "label": "ORG",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "city",
+          "label": "ORG",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "city",
+          "label": "ORG",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "city spokesperson",
+          "label": "JOB_TITLE",
+          "source": "gliner-multi-v2.1"
+        },
+        {
+          "text": "News Anchor",
+          "label": "JOB_TITLE",
+          "source": "gliner-multi-v2.1"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Coverage is not precision, recall, calibrated confidence, or candidate-ranking quality.",
+    "The Kaggle corpus is English-only; it does not validate Amharic extraction.",
+    "No extractor result may trigger automatic rejection; the Talent Portal retains manual review.",
+    "GLiNER output is zero-shot and must be manually annotated before production use."
+  ]
+}

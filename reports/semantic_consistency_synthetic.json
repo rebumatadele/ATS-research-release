@@ -1,0 +1,147 @@
+{
+  "results": {
+    "structural_skill_alignment": {
+      "ranking": {
+        "ndcg@1": 0.7966666666666664,
+        "ndcg@5": 0.8549377897974706,
+        "ndcg@10": 0.8894889193100473,
+        "map": 0.9537753608544489,
+        "mrr": 1.0,
+        "n_queries": 200
+      },
+      "confidence_intervals": {
+        "ndcg@10": {
+          "mean": 0.8894889193100473,
+          "lo": 0.877425854100226,
+          "hi": 0.9009254144877178,
+          "n_resamples": 1000,
+          "confidence": 0.95
+        },
+        "ap": {
+          "mean": 0.9537753608544489,
+          "lo": 0.9448213228649293,
+          "hi": 0.9622100940818953,
+          "n_resamples": 1000,
+          "confidence": 0.95
+        },
+        "rr": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_resamples": 1000,
+          "confidence": 0.95
+        }
+      }
+    },
+    "lexical_tfidf": {
+      "ranking": {
+        "ndcg@1": 0.5357142857142856,
+        "ndcg@5": 0.5780117091032574,
+        "ndcg@10": 0.6528174385489873,
+        "map": 0.821102895753939,
+        "mrr": 0.9270833333333335,
+        "n_queries": 200
+      },
+      "confidence_intervals": {
+        "ndcg@10": {
+          "mean": 0.6528174385489873,
+          "lo": 0.6298162742627812,
+          "hi": 0.6754045019200334,
+          "n_resamples": 1000,
+          "confidence": 0.95
+        },
+        "ap": {
+          "mean": 0.821102895753939,
+          "lo": 0.7988813065363413,
+          "hi": 0.8450181207104406,
+          "n_resamples": 1000,
+          "confidence": 0.95
+        },
+        "rr": {
+          "mean": 0.9270833333333335,
+          "lo": 0.8991666666666667,
+          "hi": 0.9516666666666667,
+          "n_resamples": 1000,
+          "confidence": 0.95
+        }
+      }
+    },
+    "semantic_sbert": {
+      "ranking": {
+        "ndcg@1": 0.5280952380952381,
+        "ndcg@5": 0.6114710718863896,
+        "ndcg@10": 0.6751579136208812,
+        "map": 0.8437662305794447,
+        "mrr": 0.9635000000000001,
+        "n_queries": 200
+      },
+      "confidence_intervals": {
+        "ndcg@10": {
+          "mean": 0.6751579136208812,
+          "lo": 0.6527234797450793,
+          "hi": 0.6975343098907973,
+          "n_resamples": 1000,
+          "confidence": 0.95
+        },
+        "ap": {
+          "mean": 0.8437662305794447,
+          "lo": 0.819132466883677,
+          "hi": 0.8667118506343298,
+          "n_resamples": 1000,
+          "confidence": 0.95
+        },
+        "rr": {
+          "mean": 0.9635000000000001,
+          "lo": 0.9408333333333334,
+          "hi": 0.9818333333333333,
+          "n_resamples": 1000,
+          "confidence": 0.95
+        }
+      }
+    }
+  },
+  "correlations": {
+    "overall": {
+      "structural_vs_semantic": 0.6714359126537615,
+      "lexical_vs_semantic": 0.5925440952698536
+    },
+    "by_language": {
+      "am": {
+        "structural_vs_semantic": 0.7015503139006591,
+        "lexical_vs_semantic": 0.5890203027744086,
+        "queries": 43,
+        "pairs": 1075
+      },
+      "en": {
+        "structural_vs_semantic": 0.6665661985666684,
+        "lexical_vs_semantic": 0.5961172495779266,
+        "queries": 157,
+        "pairs": 3925
+      }
+    }
+  },
+  "n_queries": 200,
+  "pairs_per_query": 25,
+  "n_pairs": 5000,
+  "groups": {
+    "am": 43,
+    "en": 157
+  },
+  "semantic_model": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+  "device": "cuda",
+  "artifact_type": "synthetic_bilingual_structural_lexical_semantic_diagnostic",
+  "query_source": "data/benchmarks/ranking_synth_200.jsonl",
+  "methods": {
+    "structural_skill_alignment": "identity-free exact ESCO skill coverage weighted by job importance",
+    "lexical_tfidf": "identity-free candidate/job word TF-IDF (1-2 grams) cosine similarity",
+    "semantic_sbert": "multilingual Sentence-BERT cosine similarity using the recorded model"
+  },
+  "label_protocol": "Synthetic score_pair grades: <40=0, 40-59=1, 60-79=2, >=80=3",
+  "limitations": [
+    "Relevance grades are deterministic project synthetic scores, not recruiter relevance labels.",
+    "Structural alignment here means skill-profile structure, not PDF/DOCX layout quality.",
+    "Lexical TF-IDF is not a language-independent readability measure.",
+    "Correlations compare model signals; they do not establish semantic truth, fairness, or hiring suitability.",
+    "This diagnostic does not answer the proposal's real-CV layout/readability research question; consented bilingual CV annotation is still required."
+  ]
+}

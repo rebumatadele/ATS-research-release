@@ -1,0 +1,10 @@
+{
+  "artifact": "Phi3_Amharic_QLoRA_Adapter_v1.0.0.zip",
+  "release_tag": "v1.0.0",
+  "download_url": "https://github.com/rebumatadele/ATS-research-release/releases/download/v1.0.0/Phi3_Amharic_QLoRA_Adapter_v1.0.0.zip",
+  "base_model": "microsoft/Phi-3-mini-4k-instruct",
+  "included_scope": "final adapter, tokenizer, configuration, chat template, evaluation summary, and model card",
+  "excluded_scope": "base-model weights, intermediate checkpoints, optimizer state, and raw CV data",
+  "sha256": "04cfc0e5e3b6bcb71d1a57c25bed4838151d3669f89170f9e13b199d22ae0e99",
+  "bytes": 400704207
+}

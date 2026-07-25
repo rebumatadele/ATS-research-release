@@ -1,0 +1,5 @@
+# Optional shadow-evaluation dependency for the real-CV extraction study.
+# It was verified in the project Windows/CUDA environment with torch 2.7.1+cu128
+# and transformers 4.53.2. It is intentionally separate from the legacy base
+# requirements file, whose older transformer pin is not GLiNER-compatible.
+gliner==0.2.27

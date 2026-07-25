@@ -1,0 +1,249 @@
+# Research-core stack for the bilingual ATS thesis.
+# Services: Ollama (SLM inference) · Neo4j (graph store) · Redis (cache)
+#           MinIO (file storage) · resume-api (ingestion) · MLflow (experiment tracking)
+# The AI pipeline itself (services/ai-pipeline) runs as Python on the HOST (for
+# GPU access) and logs to the MLflow server over localhost:5500.
+
+services:
+  # ==================== Talent Portal transaction store ====================
+  # PostgreSQL is the durable source of truth for jobs, applications and audit
+  # records. Neo4j remains a separately synchronised graph projection.
+  portal-postgres:
+    image: postgres:16-alpine
+    container_name: talent-portal-postgres
+    environment:
+      - POSTGRES_DB=talent_portal
+      - POSTGRES_USER=talent_portal
+      - POSTGRES_PASSWORD=${PORTAL_POSTGRES_PASSWORD:-development-only-change-me}
+    volumes:
+      - portal_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U talent_portal -d talent_portal"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  # ==================== Experiment Tracking ====================
+  # Live training dashboard at http://localhost:5500. Training scripts on the
+  # host set MLFLOW_TRACKING_URI=http://localhost:5500 and report metrics/params
+  # here; runs + artifacts persist in the mlflow_data volume across restarts.
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.14.1
+    container_name: mlflow
+    ports:
+      - "5500:5000"
+    volumes:
+      - mlflow_data:/mlflow
+    command: >
+      mlflow server
+      --backend-store-uri sqlite:////mlflow/mlflow.db
+      --default-artifact-root /mlflow/artifacts
+      --host 0.0.0.0
+      --port 5000
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:5000/health').status==200 else 1)"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+
+  # ==================== SLM Inference ====================
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    ports:
+      - "11435:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    environment:
+      - OLLAMA_NUM_PARALLEL=4
+      - OLLAMA_MAX_LOADED_MODELS=1
+    command: serve
+    healthcheck:
+      test: ["CMD-SHELL", "ollama list || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 8G
+        reservations:
+          memory: 4G
+
+  # ==================== Graph Database ====================
+  neo4j:
+    image: neo4j:5.15-enterprise
+    container_name: neo4j
+    ports:
+      - "7475:7474"
+      - "7688:7687"
+    environment:
+      - NEO4J_AUTH=neo4j/${NEO4J_PASSWORD:-change-this-password}
+      - NEO4J_ACCEPT_LICENSE_AGREEMENT=yes
+      - NEO4J_server_memory_heap_initial__size=2G
+      - NEO4J_server_memory_heap_max__size=4G
+      - NEO4J_server_memory_pagecache_size=4G
+      - NEO4J_dbms_security_procedures_unrestricted=apoc.*,gds.*
+      - NEO4J_dbms_security_procedures_allowlist=apoc.*,gds.*
+      - NEO4JLABS_PLUGINS=["apoc", "graph-data-science"]
+      - NEO4J_db_tx__log_rotation_retention__policy=1G size
+    volumes:
+      - neo4j_data:/data
+      - neo4j_logs:/logs
+      - neo4j_plugins:/plugins
+      - neo4j_import:/var/lib/neo4j/import
+    healthcheck:
+      test: ["CMD", "cypher-shell", "-u", "neo4j", "-p", "${NEO4J_PASSWORD:-change-this-password}", "RETURN 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 12G
+        reservations:
+          memory: 6G
+
+  # ==================== Cache ====================
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    ports:
+      - "6380:6379"
+    command: >
+      redis-server
+      --maxmemory 2gb
+      --maxmemory-policy allkeys-lru
+      --appendonly yes
+      --appendfsync everysec
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+
+  # ==================== Object Storage ====================
+  minio:
+    image: minio/minio:latest
+    container_name: minio
+    ports:
+      - "9100:9000"
+      - "9101:9001"
+    environment:
+      - MINIO_ROOT_USER=${MINIO_ROOT_USER:-minioadmin}
+      - MINIO_ROOT_PASSWORD=${MINIO_ROOT_PASSWORD:-minioadmin123}
+    volumes:
+      - minio_data:/data
+    command: server /data --console-address ":9001"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+
+  minio-client:
+    image: minio/mc:latest
+    container_name: minio-client
+    depends_on:
+      - minio
+    entrypoint: >
+      /bin/sh -c "
+      sleep 10;
+      /usr/bin/mc alias set myminio http://minio:9000 ${MINIO_ROOT_USER:-minioadmin} ${MINIO_ROOT_PASSWORD:-minioadmin123};
+      /usr/bin/mc mb myminio/resumes --ignore-existing;
+      /usr/bin/mc mb myminio/job-descriptions --ignore-existing;
+      /usr/bin/mc mb myminio/exports --ignore-existing;
+      /usr/bin/mc anonymous set download myminio/exports;
+      exit 0;
+      "
+
+  # ==================== Mesob Job Portal (frontend) ====================
+  job-portal:
+    build: ./services/job-portal
+    container_name: job-portal
+    ports:
+      - "3200:3000"
+    environment:
+      # Server-side base URL for the resume-api (empty → portal uses seed data).
+      - NEXT_PUBLIC_TALENT_API_URL=/api/talent
+      - NEXT_PUBLIC_TALENT_PORTAL_DEMO_MODE=true
+      - TALENT_API_INTERNAL_URL=http://resume-api:8300
+    depends_on:
+      - resume-api
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+  # ==================== Resume Ingestion API ====================
+  resume-api:
+    build: ./services/resume-api
+    container_name: resume-api
+    ports:
+      - "8300:8300"
+    environment:
+      - TALENT_PORTAL_DEMO_MODE=${TALENT_PORTAL_DEMO_MODE:-true}
+      - TALENT_PORTAL_ORIGINS=${TALENT_PORTAL_ORIGINS:-http://localhost:3200}
+      - PORTAL_DATABASE_URL=postgresql://talent_portal:${PORTAL_POSTGRES_PASSWORD:-development-only-change-me}@portal-postgres:5432/talent_portal
+      - MINIO_ENDPOINT=minio:9000
+      - MINIO_ACCESS_KEY=${MINIO_ROOT_USER:-minioadmin}
+      - MINIO_SECRET_KEY=${MINIO_ROOT_PASSWORD:-minioadmin123}
+      - NEO4J_URL=bolt://neo4j:7687
+      - NEO4J_PASSWORD=${NEO4J_PASSWORD:-change-this-password}
+      - OLLAMA_URL=http://ollama:11434
+    depends_on:
+      portal-postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8300/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+
+volumes:
+  ollama_data:
+  neo4j_data:
+  neo4j_logs:
+  neo4j_plugins:
+  neo4j_import:
+  redis_data:
+  minio_data:
+  mlflow_data:
+  portal_data:
+  portal_postgres_data:
+
+networks:
+  default:
+    name: ats-network
+    driver: bridge

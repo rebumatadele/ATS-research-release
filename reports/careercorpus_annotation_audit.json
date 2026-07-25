@@ -1,0 +1,65 @@
+{
+  "artifact_type": "public_dual_expert_resume_category_fit_audit",
+  "dataset": {
+    "name": "CareerCorpus",
+    "doi": "10.17632/wzzwn37gmd.1",
+    "url": "https://data.mendeley.com/datasets/wzzwn37gmd/1",
+    "provider_stated_license": "CC-BY-4.0",
+    "language": "English",
+    "annotation_target": "continuous fit of a résumé to its assigned occupational category"
+  },
+  "n_resumes": 302,
+  "domains": {
+    "ACCOUNTANT": {
+      "n": 51,
+      "pearson_r": 0.3509,
+      "mae": 0.1106,
+      "mean_consensus_score": 0.8324
+    },
+    "Apparel": {
+      "n": 50,
+      "pearson_r": 0.8884,
+      "mae": 0.1208,
+      "mean_consensus_score": 0.4666
+    },
+    "Banking": {
+      "n": 50,
+      "pearson_r": 0.3717,
+      "mae": 0.1696,
+      "mean_consensus_score": 0.7612
+    },
+    "Finance": {
+      "n": 50,
+      "pearson_r": 0.6765,
+      "mae": 0.1026,
+      "mean_consensus_score": 0.8125
+    },
+    "Research Assistant": {
+      "n": 51,
+      "pearson_r": 0.6655,
+      "mae": 0.0492,
+      "mean_consensus_score": 0.8754
+    },
+    "TEACHER": {
+      "n": 50,
+      "pearson_r": 0.5615,
+      "mae": 0.0854,
+      "mean_consensus_score": 0.7711
+    }
+  },
+  "overall": {
+    "n_resumes": 302,
+    "macro_domain_pearson_r": 0.5858,
+    "macro_domain_mae": 0.1064,
+    "pooled_pearson_r_nonprimary": 0.7923,
+    "pooled_mae": 0.1062,
+    "mean_consensus_score": 0.7539
+  },
+  "limitations": [
+    "The expert scores are résumé-to-assigned-category fit, not résumé-to-job relevance labels.",
+    "No accept/reject, shortlist, interview, hire, or job-performance outcome is supplied.",
+    "The corpus is English-only and cannot establish Amharic performance or language-group fairness.",
+    "Macro-by-domain agreement is primary because pooling different occupational categories inflates correlation through between-domain variation.",
+    "This audit reports the source's independent score agreement; it does not turn the scores into an ATS decision threshold."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "artifact_type": "public_release_validation_summary",
+  "release": "v1.0.0",
+  "validated_at": "2026-07-25",
+  "checks": {
+    "ai_pipeline_and_portal_tests": {
+      "status": "passed",
+      "tests": 37
+    },
+    "qlora_saved_adapter_runtime": {
+      "status": "passed",
+      "functional_checks_passed": 5,
+      "functional_checks_total": 5
+    },
+    "frontend_lint_and_production_build": {
+      "status": "passed"
+    },
+    "service_configuration": {
+      "status": "passed"
+    },
+    "research_figures": {
+      "status": "passed",
+      "generation": "programmatic from structured JSON metrics"
+    }
+  }
+}

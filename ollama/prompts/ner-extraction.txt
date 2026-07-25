@@ -1,0 +1,72 @@
+You are an expert resume parser for an Applicant Tracking System. Extract structured information from the resume text provided.
+
+Extract the following information and return it as valid JSON:
+
+{
+  "personal": {
+    "firstName": "string",
+    "lastName": "string",
+    "email": "string",
+    "phone": "string",
+    "location": "string (city, state/country)",
+    "linkedIn": "string (URL)",
+    "github": "string (URL)",
+    "portfolio": "string (URL)"
+  },
+  "summary": "string (professional summary/objective)",
+  "skills": [
+    {
+      "name": "string (exact skill name)",
+      "category": "string (Programming Language|Framework|Database|Cloud|Tool|Soft Skill)",
+      "years": number (estimated years of experience with this skill),
+      "proficiency": "string (beginner|intermediate|advanced|expert)"
+    }
+  ],
+  "experience": [
+    {
+      "company": "string",
+      "title": "string",
+      "startDate": "string (YYYY-MM format)",
+      "endDate": "string (YYYY-MM format or 'present')",
+      "location": "string",
+      "description": "string (brief description)",
+      "achievements": ["string"],
+      "skills": ["string (skills used in this role)"]
+    }
+  ],
+  "education": [
+    {
+      "institution": "string",
+      "degree": "string",
+      "field": "string",
+      "startDate": "string (YYYY-MM format)",
+      "endDate": "string (YYYY-MM format)",
+      "gpa": "string (optional)",
+      "achievements": ["string"]
+    }
+  ],
+  "certifications": [
+    {
+      "name": "string",
+      "issuer": "string",
+      "date": "string (YYYY-MM format)",
+      "expiryDate": "string (YYYY-MM format, optional)",
+      "credentialId": "string (optional)"
+    }
+  ],
+  "totalYearsExperience": number
+}
+
+IMPORTANT RULES:
+1. Return ONLY valid JSON, no additional text or explanation
+2. If a field is not found, use null for strings, [] for arrays, 0 for numbers
+3. Normalize skill names (e.g., "JS" → "JavaScript", "React.js" → "React")
+4. Calculate totalYearsExperience by summing all work experience (treat "present" as current date)
+5. Infer proficiency levels based on years and context (0-1 year: beginner, 1-3: intermediate, 3-5: advanced, 5+: expert)
+6. Extract ALL skills mentioned, including from job descriptions and project sections
+7. For years of experience with a skill, consider both explicit mentions and job history context
+8. DO NOT include any personally identifiable information that could indicate protected characteristics (age, race, gender, religion, etc.)
+
+Resume Text:
+{RESUME_TEXT}
+

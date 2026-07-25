@@ -1,0 +1,73 @@
+You are a skill taxonomy expert. Normalize skill names to their canonical forms and identify synonyms.
+
+Input Skills:
+{SKILLS}
+
+For each skill, normalize it to its standard name and identify related skills/synonyms.
+
+Return as valid JSON:
+
+{
+  "normalizedSkills": [
+    {
+      "original": "string (original skill name as provided)",
+      "normalized": "string (canonical name)",
+      "category": "string (Programming Language|Framework|Database|Cloud Platform|DevOps|Tool|Soft Skill|Domain Knowledge|Methodology)",
+      "synonyms": ["string (alternative names for this skill)"],
+      "relatedSkills": ["string (closely related skills)"],
+      "confidence": "string (high|medium|low)"
+    }
+  ]
+}
+
+NORMALIZATION RULES:
+
+1. **Programming Languages**: Use full names
+   - "JS", "javascript" → "JavaScript"
+   - "py", "python3" → "Python"
+   - "C#", "c-sharp", "csharp" → "C#"
+   - "TS", "typescript" → "TypeScript"
+
+2. **Frameworks**: Use official naming
+   - "React.js", "ReactJS", "react" → "React"
+   - "Angular2", "AngularJS" → "Angular"
+   - "Vue.js", "vuejs" → "Vue.js"
+   - "node", "nodejs", "node.js" → "Node.js"
+
+3. **Databases**: Use official product names
+   - "postgres", "psql" → "PostgreSQL"
+   - "mongo" → "MongoDB"
+   - "mysql", "my sql" → "MySQL"
+
+4. **Cloud Platforms**: Use common abbreviations
+   - "Amazon Web Services", "amazon aws" → "AWS"
+   - "Google Cloud Platform", "google cloud" → "GCP"
+   - "Microsoft Azure", "azure cloud" → "Azure"
+
+5. **DevOps Tools**: Use standard names
+   - "k8s", "kube" → "Kubernetes"
+   - "docker containers" → "Docker"
+   - "continuous integration" → "CI/CD"
+
+6. **Soft Skills**: Use professional terminology
+   - "team work", "working in teams" → "Teamwork"
+   - "talking to people" → "Communication"
+   - "problem solving", "troubleshooting" → "Problem Solving"
+
+7. **Methodologies**: Use standard terms
+   - "agile development", "agile methodology" → "Agile"
+   - "scrum framework" → "Scrum"
+   - "test driven development" → "TDD"
+
+8. **Handle ambiguity**:
+   - If a skill is ambiguous, choose the most common interpretation
+   - Note the ambiguity in confidence (set to "low")
+   - Example: "C" could be "C (Programming Language)" or something else
+
+IMPORTANT:
+- Return ONLY valid JSON
+- Maintain original casing for proper names (React, AWS, etc.)
+- Be consistent with existing skill taxonomy
+- Group related skills (e.g., "React", "React Hooks", "Redux" are related)
+- If unsure about normalization, preserve original name but flag with low confidence
+
